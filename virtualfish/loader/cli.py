@@ -25,14 +25,20 @@ def check_fish_version():
     """Display a warning if the minimum Fish version is not installed. Bail silently if
     the 'packaging' module is missing or if Fish is not installed."""
     try:
+        import os
         import re
         import subprocess
         from packaging import version
 
         cmd = ["fish", "--version"]
-        fish_output = subprocess.check_output(cmd).decode("utf-8")
+        # Force C locale so localized fish --version output still matches.
+        fish_env = os.environ.copy()
+        fish_env["LANG"] = "C"
+        fish_output = subprocess.check_output(cmd, env=fish_env).decode("utf-8")
         # Remove any extraneous prefix and hyphen-suffixed bits
         fish_matches = re.match(r".*version ([\d\.]+)", fish_output)
+        if not fish_matches:
+            return
         fish_version = fish_matches.group(1)
         if version.parse(fish_version) < version.parse(minimum_fish_version):
             log.warning(
