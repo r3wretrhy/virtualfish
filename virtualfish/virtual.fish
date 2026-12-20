@@ -594,7 +594,7 @@ function __vf_upgrade --description "Upgrade virtualenv(s) to newer Python versi
             and vf new -p $python $venv
             and eval $install_cmd
             # If environment contained a .project file, restore its contents
-            if set -q project_file_path[1]
+            if set -q linked_project[1]
                 echo $linked_project > $venv_path/.project
             end
         else
