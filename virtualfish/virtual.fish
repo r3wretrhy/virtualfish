@@ -825,6 +825,8 @@ function __vfsupport_compare_py_versions --description "Return status code 1 if 
     set -l reference_version (string split . $argv[2])
     if test $version_to_compare[1] -lt $reference_version[1]
         return 1
+    else if test $version_to_compare[1] -gt $reference_version[1]
+        return 0
     else if test $version_to_compare[2] -lt $reference_version[2]
         return 1
     else if test $version_to_compare[2] -gt $reference_version[2]
