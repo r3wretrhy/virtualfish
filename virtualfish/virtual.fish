@@ -559,6 +559,11 @@ function __vf_upgrade --description "Upgrade virtualenv(s) to newer Python versi
         set -l packages
         set -l venv_path "$VIRTUALFISH_HOME/$venv"
 
+        if not test -d $venv_path
+            echo "The virtualenv $venv does not exist."
+            continue
+        end
+
         emit virtualenv_will_upgrade
         emit virtualenv_will_upgrade:$venv
 
